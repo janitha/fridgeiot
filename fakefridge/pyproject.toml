@@ -1,0 +1,17 @@
+[project]
+name = "fakefridge"
+version = "0.1.0"
+description = "Fakefridge for testing mqqt for LASF"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiomqtt>=2.4.0",
+    "dotenv>=0.9.9",
+    "paho-mqtt>=2.1.0",
+    "typing-extensions>=4.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.2",
+]
