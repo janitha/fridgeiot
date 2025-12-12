@@ -1,0 +1,69 @@
+name: lasf-backend
+
+services:
+  influxdb:
+    container_name: influxdb
+    image: influxdb:3-core
+    restart: unless-stopped
+    environment:
+      - INFLUXDB3_NODE_IDENTIFIER_PREFIX=lasf-crash-dev
+      - INFLUXDB3_OBJECT_STORE=file
+      - INFLUXDB3_DB_DIR=/var/lib/influxdb3/data
+      - INFLUXDB3_PLUGIN_DIR=/var/lib/influxdb3/plugins
+      - INFLUXDB3_ADMIN_TOKEN_FILE=/var/lib/influxdb3/influxdb-dev-token.json
+    ports:
+      - 8181:8181 # API
+    volumes:
+      - ./influxdb-dev-token.json:/var/lib/influxdb3/influxdb-dev-token.json:ro
+      - influxdb-data:/var/lib/influxdb3/data
+      - influxdb-plugins:/etc/influxdb3/plugins
+
+  influxdb-ui:
+    container_name: influxdb-ui
+    image: influxdata/influxdb3-ui
+    command:
+      - --mode=admin
+    restart: unless-stopped
+    ports:
+      - 8087:80
+    depends_on:
+      - influxdb
+    volumes:
+      - ./influxdb-ui.config.json:/app-root/config/config.json:ro
+
+  grafana:
+    image: grafana/grafana:main
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - 3000:3000 # WebUI
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_AUTH_DISABLE_LOGIN_FORM=true
+    depends_on:
+      - influxdb
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+  telegraf:
+    image: telegraf:1.36
+    container_name: telegraf
+    restart: unless-stopped
+    entrypoint: []
+    volumes:
+      - ./telegraf.conf:/etc/telegraf/telegraf.conf:ro
+    networks:
+      - default # To allow external name resolution
+
+volumes:
+  influxdb-data:
+    driver: local
+  influxdb-plugins:
+    driver: local
+  grafana-data:
+    driver: local
+
+networks:
+  default:
+    driver: bridge

@@ -1,0 +1,6 @@
+{
+  "DEFAULT_INFLUX_SERVER": "http://influxdb:8181",
+  "DEFAULT_INFLUX_DATABASE": "lasf",
+  "DEFAULT_API_TOKEN": "apiv3_ZPLwpqBET0UZCwhH7uwtBrYcc1OK-Hhahv2qXv_sTb0tC0Z3H5stbT-XiFdsuUck489UcjaMRwqtAJte-VL7Lw",
+  "DEFAULT_SERVER_NAME": "LASF InfluxDB3 Server"
+}
